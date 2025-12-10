@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مدينة تبوك - Tabuk City</title>
+<!-- Google Font Tajawal -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal&display=swap" rel="stylesheet" />
+<style>
+  /* Reset and base */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: #283618; /* dark green text */
+    line-height: 1.6;
+    position: relative;
+  }
+  /* Dark overlay for background */
+  body::before {
+    content: "";
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(254, 250, 224, 0.85); /* light cream overlay for brightness */
+    z-index: -1;
+  }
+  /* Container */
+  .container {
+    max-width: 900px;
+    margin: 130px auto 60px;
+    padding: 20px;
+  }
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #283618;
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  nav a {
+    color: #fefae0;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+  }
+  nav a:hover {
+    color: #dda15e;
+  }
+  /* Main title */
+  #main-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  #main-title h1 {
+    font-size: 3rem;
+    color: #283618;
+  }
+  #main-title h2 {
+    font-size: 1.6rem;
+    color: #606c38;
+    font-weight: 500;
+  }
+  /* Sections */
+  section {
+    background: white;
+    padding: 50px 30px 40px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(96,108,56,0.25);
+  }
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #283618; /* dark green */
+  }
+  p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    text-align: center;
+    color: #283618;
+  }
+  /* Animals Grid */
+  .animals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+    margin-top: 30px;
+  }
+  .animal-card {
+    background: white;
+    color: #283618;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 3px 7px rgba(96,108,56,0.3);
+    text-align: center;
+  }
+  .animal-card img {
+    max-width: 100%;
+    height: 140px;
+    border-radius: 6px;
+    object-fit: cover;
+    margin-bottom: 10px;
+  }
+  .animal-card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+  /* Contact form */
+  form {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: right;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #283618;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 2px solid #606c38;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: 'Tajawal', sans-serif;
+    color: #283618;
+    background: #fefae0;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  button {
+    background: #dda15e;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    color: #283618;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #bc6250;
+    color: #fefae0;
+  }
+  /* Scroll to top button */
+  #scrollTopBtn {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    background: #dda15e;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    color: #283618;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    display: none;
+    z-index: 1500;
+    transition: background 0.3s;
+  }
+  #scrollTopBtn:hover {
+    background: #bc6250;
+    color: #fefae0;
+  }
+  /* Seasons boxes style */
+  .seasons-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    gap: 20px;
+  }
+  .season-box {
+    background-color: #fefae0;
+    border: 2px solid #dda15e;
+    border-radius: 12px;
+    padding: 25px 15px;
+    flex: 1 1 180px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(96, 108, 56, 0.2);
+    color: #283618;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  .season-box:hover {
+    background-color: #dda15e;
+    color: #fefae0;
+    cursor: default;
+  }
+  .season-box h3 {
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+  .season-box p {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    .container {
+      margin: 150px 15px 60px;
+      padding: 15px;
+    }
+    nav a {
+      margin: 0 8px;
+      font-size: 1rem;
+    }
+    #main-title h1 {
+      font-size: 2.2rem;
+    }
+    #main-title h2 {
+      font-size: 1.2rem;
+    }
+    .seasons-container {
+      flex-direction: column;
+      gap: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="#main-title">الرئيسية</a>
+  <a href="#intro">مقدمة عن المدينة</a>
+  <a href="#location">الموقع الجغرافي</a>
+  <a href="#history">تاريخ تبوك</a>
+  <a href="#nature">الطبيعه و المناخ</a>
+  <a href="#wildlife">الحياة الفطرية</a>
+  <a href="#reserves">المحميات الطبيعية</a>
+  <a href="#enjoy">ماذا يمكن أن تستمتع في المدينة تبوك</a>
+  <a href="#features">ماذا يميز المدينة</a>
+  <a href="#contact">تواصل معنا</a>
+</nav>
+
+<div class="container">
+
+  <!-- Main Title -->
+  <section id="main-title">
+    <h1>تبوك — Tabuk</h1>
+    <h2>مدينة تجمع بين الطبيعة الخلابة والتاريخ العريق</h2>
+  </section>
+
+  <!-- Introduction -->
+  <section id="intro">
+    <h2>مقدمة عن المدينة</h2>
+    <p>تبلغ عدد سكان مدينة تبوك حوالي 500,000 نسمة، وتعتبر مركزًا حضريًا هامًا يضم مزيجًا من الثقافات والتقاليد العربية الأصيلة.</p>
+  </section>
+
+  <!-- Location -->
+  <section id="location">
+    <h2>الموقع الجغرافي</h2>
+    <p>تقع تبوك في شمال غرب المملكة العربية السعودية، على بعد حوالي 700 كم من الرياض، وتطل على البحر الأحمر، مما يجعلها موقعًا استراتيجيًا هامًا.</p>
+    <img src="images/map.png" alt="خريطة تبوك" style="max-width:100%; height:auto; border-radius:12px; margin-top:20px;" />
+  </section>
+
+  <!-- History -->
+  <section id="history">
+    <h2>تاريخ تبوك</h2>
+    <p>تتمتع تبوك بتاريخ طويل يعود لآلاف السنين، وكانت محطة مهمة على طريق التجارة القديم بين شبه الجزيرة العربية وبلاد الشام، وتضم آثارًا تاريخية عديدة.</p>
+    <video width="100%" height="auto" controls poster="images/history.jpg" style="margin-top:20px;">
+      <source src="history.mp4" type="video/mp4" />
+      متصفحك لا يدعم عرض الفيديو.
+  </section>
+
+  <!-- Nature & Climate -->
+  <section id="nature">
+    <h2>الطبيعه و المناخ</h2>
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="طبيعة تبوك" style="max-width:100%; height:auto; border-radius:12px; margin: 20px 0;" />
+    <p>تتميز تبوك بطبيعة صحراوية وجبلية، مع مناخ معتدل في الشتاء وحار وجاف في الصيف، مما يجعلها وجهة مميزة للسياحة في مختلف المواسم.</p>
+
+    <!-- Seasons & average temperatures boxes -->
+    <div class="seasons-container">
+      <div class="season-box">
+        <h3>الربيع</h3>
+        <p>20 - 30 °م</p>
+      </div>
+      <div class="season-box">
+        <h3>الصيف</h3>
+        <p>35 - 45 °م</p>
+      </div>
+      <div class="season-box">
+        <h3>الخريف</h3>
+        <p>22 - 32 °م</p>
+      </div>
+      <div class="season-box">
+        <h3>الشتاء</h3>
+        <p>8 - 20 °م</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wildlife -->
+  <section id="wildlife">
+    <h2>الحياة الفطرية</h2>
+    <div class="animals-grid">
+
+      <div class="animal-card">
+        <img src="images/ox.jpg" alt="المها العربي" />
+        <h3>المها العربي</h3>
+        <p>هو نوع من أنواع الغزلان الصحراوية يعيش في مناطق شمال غرب السعودية ويتميز بجماله وقوته.</p>
+      </div>
+
+      <div class="animal-card">
+        <img src="images/wild.jpeg" alt="طائر الحباري" />
+        <h3>طائر الحباري</h3>
+        <p>طائر مهدد بالانقراض ويعيش في الصحراء، له دور مهم في التوازن البيئي في المنطقة.</p>
+      </div>
+
+      <div class="animal-card">
+        <img src="images/cute.jpeg" alt="الوبر" />
+        <h3>الوبر</h3>
+        <p>حيوان صغير يعيش بين الصخور في المناطق الجبلية في تبوك.</p>
+      </div>
+
+      <div class="animal-card">
+        <img src="images/foxxy.jpg" alt="الثعلب الأحمر" />
+        <h3>الثعلب الأحمر</h3>
+        <p>موجود في المناطق الصحراوية والجبلية، وهو صياد ماهر يتكيف مع البيئة الصحراوية.</p>
+      </div>
+
+      <div class="animal-card">
+        <img src="images/camel.jpg" alt="الجمل" />
+        <h3>الجمل</h3>
+        <p>حيوان مهم في حياة سكان الصحراء، يستخدم للتنقل وحمل الأثقال في المناطق الصحراوية.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Natural Reserves -->
+  <section id="reserves">
+    <h2>المحميات الطبيعية</h2>
+    <video width="100%" height="auto" controls poster="images/reserve.jpg">
+      <source src="tabukre.mp4" type="video/mp4" />
+      متصفحك لا يدعم عرض الفيديو.
+  </section>
+
+
+  <!-- Enjoy -->
+  <section id="enjoy">
+    <h2>ماذا يمكن أن تستمتع في المدينة تبوك</h2>
+    <p>يمكنك الاستمتاع بالمشي في الطبيعة الجبلية، زيارة المواقع الأثرية، تجربة المأكولات المحلية اللذيذة، والتعرف على التراث الثقافي الغني للمدينة.</p>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <h2>ماذا يميز المدينة</h2>
+    <p>تتميز تبوك بجمال طبيعتها المتنوعة بين الصحراء والجبال، وتاريخها الغني، وكرم أهلها، بالإضافة إلى قربها من البحر الأحمر ومواقع الغوص المميزة.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>تواصل معنا</h2>
+    <form>
+      <label for="name">الاسم</label>
+      <input type="text" id="name" name="name" placeholder="اكتب اسمك هنا" required />
+
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" name="email" placeholder="اكتب بريدك الإلكتروني" required />
+
+      <label for="message">رسالتك</label>
+      <textarea id="message" name="message" placeholder="اكتب رسالتك هنا" required></textarea>
+
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+</div>
+
+<!-- Scroll to top button -->
+<button id="scrollTopBtn" title="العودة للأعلى">⬆️</button>
+
+<script>
+  // Scroll to top button
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+  window.onscroll = function() {
+    if (document.documentElement.scrollTop > 200) {
+      scrollTopBtn.style.display = "block";
+    } else {
+      scrollTopBtn.style.display = "none";
+    }
+  };
+
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+
+
+<!-- Footer -->
+<footer id="bottomFooter" style="
+  background-color:#283618; 
+  color:#fefae0; 
+  padding:15px 20px; 
+  text-align:center; 
+  border-top:3px solid #dda15e; 
+  font-family: 'Tajawal', sans-serif;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 -4px 8px rgba(0,0,0,0.3);
+  transform: translateY(100%);
+  transition: transform 0.4s ease-in-out;
+  z-index: 1000;
+">
+
+  <div style="margin-bottom:10px; font-weight:700; font-size:1.1rem;">
+    مشروع "السعودية بعيون تقنية" — صفحة تعريفية مصممة للمنافسات العالمية.
+  </div>
+
+  <!-- Social Icons -->
+  <div style="margin-bottom:10px;">
+    <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook" style="margin: 0 12px; color:#fefae0; text-decoration:none; display:inline-block;">
+      <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.406.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.313h3.59l-.467 3.622h-3.123V24h6.116c.73 0 1.324-.594 1.324-1.324V1.325C24 .593 23.406 0 22.675 0z"/>
+      </svg>
+    </a>
+    <a href="https://www.twitter.com" target="_blank" rel="noopener" aria-label="Twitter" style="margin: 0 12px; color:#fefae0; text-decoration:none; display:inline-block;">
+      <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23.954 4.569c-.885.388-1.83.654-2.825.775a4.936 4.936 0 0 0 2.163-2.724 9.87 9.87 0 0 1-3.127 1.195 4.917 4.917 0 0 0-8.38 4.482A13.944 13.944 0 0 1 1.671 3.149a4.917 4.917 0 0 0 1.523 6.574 4.902 4.902 0 0 1-2.228-.616c-.054 2.28 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084 4.918 4.918 0 0 0 4.588 3.417 9.867 9.867 0 0 1-6.102 2.105c-.397 0-.79-.023-1.175-.069a13.933 13.933 0 0 0 7.548 2.209c9.058 0 14.01-7.496 14.01-13.986 0-.21 0-.423-.015-.633a9.936 9.936 0 0 0 2.457-2.548l-.047-.02z"/>
+      </svg>
+    </a>
+    <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram" style="margin: 0 12px; color:#fefae0; text-decoration:none; display:inline-block;">
+      <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.056 1.97.246 2.43.415a4.92 4.92 0 0 1 1.675 1.006 4.92 4.92 0 0 1 1.006 1.675c.169.46.359 1.26.415 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.246 1.97-.415 2.43a4.902 4.902 0 0 1-1.006 1.675 4.902 4.902 0 0 1-1.675 1.006c-.46.169-1.26.359-2.43.415-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.246-2.43-.415a4.92 4.92 0 0 1-1.675-1.006 4.92 4.92 0 0 1-1.006-1.675c-.169-.46-.359-1.26-.415-2.43-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.056-1.17.246-1.97.415-2.43a4.92 4.92 0 0 1 1.006-1.675 4.92 4.92 0 0 1 1.675-1.006c.46-.169 1.26-.359 2.43-.415 1.266-.058 1.646-.07 4.85-.07zm0-2.163C8.756 0 8.331.013 7.052.07 5.77.127 4.64.332 3.678.73c-1.038.41-1.91 1.08-2.767 1.937-.857.857-1.527 1.73-1.937 2.767-.398.962-.603 2.092-.66 3.374C-.013 8.331 0 8.756 0 12s.013 3.669.07 4.948c.057 1.282.262 2.412.66 3.374.41 1.038 1.08 1.91 1.937 2.767.857.857 1.73 1.527 2.767 1.937.962.398 2.092.603 3.374.66C8.331 23.987 8.756 24 12 24s3.669-.013 4.948-.07c1.282-.057 2.412-.262 3.374-.66 1.038-.41 1.91-1.08 2.767-1.937.857-.857 1.527-1.73 1.937-2.767.398-.962.603-2.092.66-3.374.057-1.279.07-1.704.07-4.948s-.013-3.669-.07-4.948c-.057-1.282-.262-2.412-.66-3.374-.41-1.038-1.08-1.91-1.937-2.767-.857-.857-1.73-1.527-2.767-1.937-.962-.398-2.092-.603-3.374-.66C15.669.013 15.244 0 12 0z"/>
+        <path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zM18.406 4.594a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/>
+      </svg>
+    </a>
+  </div>
+
+  <div style="font-size:0.9rem; font-weight:500;">
+    © 2025 — تصميم: مشروع "السعودية بعيون"
+  </div>
+</footer>
+
+<script>
+  // Show footer only when user reaches bottom of the page
+  window.addEventListener('scroll', () => {
+    const footer = document.getElementById('bottomFooter');
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+
+    // If user scrolled near bottom (within 100px), show footer
+    if (scrollTop + windowHeight >= docHeight - 100) {
+      footer.style.transform = 'translateY(0)';
+    } else {
+      footer.style.transform = 'translateY(100%)';
+    }
+  });
+</script>
+
+
+
+
+</body>
+</html>
